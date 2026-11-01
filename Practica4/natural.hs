@@ -1,6 +1,4 @@
-dat Nat = Cero | Suc Nat deriving (Eq, Show)
-
-data Nat = Cero | S Nat deriving (Eq, Show)
+import Auxiliar
 
 {-funcion: a_natural 
   Descripcion: esta funcion toma un entero y lo devuelve a su estructura de dato natural
@@ -12,10 +10,23 @@ a_natural :: Int -> Nat
 a_natural 0 = Cero 
 a_natural n = S (a_natural (n - 1))
 
-{-funcion: a_entero
-  Descripcion: Entra un numero natural y lo regresa en su valor entero
-  uso:a_entero Cero
-      0
+{-funcion: potenciaNat
+  Descripcion: eleva un numero natural a la potencia del segundo
+  uso: potencia (S (S (S Cero)))
+       S (S (S (S (S (S (S (S (S Cero))))))))
+-}
 
-      a_entero (S (S (S Cero)))
-      3
+potenciaNat :: Nat -> Nat -> Nat
+potenciaNat n Cero = S Cero
+potenciaNat n (S m) = multiplica_nat n (potenciaNat n m)
+
+{- funcion: facNat
+   Descripcion: devuelve el factorial de un numero dado
+   Uso:facNat ( S ( S ( S Cero ) ) )
+        S ( S ( S ( S ( S ( S Cero ) ) ) ) )
+-}
+
+facNat :: Nat -> Nat 
+facNat Cero = S Cero
+facNat (S m) = multiplica_nat (S m) (facNat m)
+
