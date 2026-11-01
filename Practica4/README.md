@@ -1,0 +1,2 @@
+## La chivita recursiva
+La recursion es un proceso en donde para poder obtener algun resultado se realiza un proceso que se va llamando a el mismo varias veces hasta que llega un momento en el que se llega a un punto en donde el proceso ya no sigue ya que ya se llego al resultado y ahi es cuando se regresa un resultado que se queria obtener
