@@ -1,6 +1,5 @@
 import Auxiliar
 
-data Ent = Zero | Succ Ent | Neg Ent deriving (Eq, Show)
 
 {-funcion: a_entero
   Descripcion: Entra un numero natural y lo regresa en su valor entero
@@ -22,5 +21,10 @@ a_entero (S n) = 1 + a_entero n
 -}
 
 multiEnt :: Ent -> Ent -> Ent
-multiEnt (n Zero)= Zero
-multiEnt (n succ Zero) = n
+multiEnt n Zero = Zero
+multiEnt Zero m = Zero
+
+multiEnt n (Succ m) = suma_ent n (multiEnt n m)
+multiEnt n (Neg m) = invierteEnt (multiEnt n (Succ m))
+
+
