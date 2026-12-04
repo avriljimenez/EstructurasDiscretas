@@ -1,5 +1,6 @@
-
+import Auxiliar
 import Data.Char (toUpper)
+
 
 {- funcion: hollerBack
     Descripcion: toma una cadena en minusculas y la devuelve en mayusculas
@@ -40,3 +41,23 @@ replica x n = x : replica x (n - 1)
 recuperaElemento :: [Int] -> Int -> Int
 recuperaElemento [] 0 = 0
 recuperaElemento (x:xs) n =  if n == 0 then x else recuperaElemento xs (n-1)
+
+{- funcion: rota
+    Descripcion: Toma una lista y traslada el primer elemento de una lista xs al final.
+Se repite esta acción n veces usando la lista resultante en cada paso
+    uso: rota [1,2,3,4] 3
+                [4,1,2,3]
+-}
+
+rota :: [Int]  -> Int -> [Int]
+rota [] 0 = []
+rota (x:xs) n = if n == 0 then x:xs else rota (pasa (x:xs)) (n-1)
+
+{- funcion: extranio
+    Descripcion:
+    uso: extranio
+-}
+
+extranio :: Int -> [Int]
+extranio 0 = []
+extranio n = if par n then n `div` 2 : extranio ( ) else 
