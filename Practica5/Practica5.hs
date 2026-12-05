@@ -19,7 +19,8 @@ hollerBack (x:xs) = toUpper x : hollerBack xs
 -}
 
 decimal_binario :: Int -> [Int]
-decimal_binario 0 = []
+decimal_binario 0 = [0]
+decimal_binario 1 = [1]
 decimal_binario x = decimal_binario (x `div` 2) ++ [x `mod` 2]
 
 {- funcion: replica
@@ -39,8 +40,8 @@ replica x n = x : replica x (n - 1)
 -}
 
 recuperaElemento :: [Int] -> Int -> Int
-recuperaElemento [] 0 = 0
-recuperaElemento (x:xs) n =  if n == 0 then x else recuperaElemento xs (n-1)
+recuperaElemento [] 0 = -1
+recuperaElemento (x:xs) n =  if n < 0 then -1  else if n == 0 then x else recuperaElemento xs (n-1)
 
 {- funcion: rota
     Descripcion: Toma una lista y traslada el primer elemento de una lista xs al final.
@@ -54,10 +55,15 @@ rota [] 0 = []
 rota (x:xs) n = if n == 0 then x:xs else rota (pasa (x:xs)) (n-1)
 
 {- funcion: extranio
-    Descripcion:
-    uso: extranio
+    Descripcion: Toma como entrada un entero positivo N. Si N es par, el algoritmo lo divide
+sobre dos, y si N es impar, el algoritmo lo multiplica por tres y agrega uno. El
+algoritmo repite esto, hasta que N es uno. Su tarea es simular la ejecución
+del algoritmo para un valor dado de N
+    uso: extranio 12
+            [12, 6, 3, 10, 5, 16, 8, 4, 2, 1]
 -}
 
 extranio :: Int -> [Int]
 extranio 0 = []
-extranio n = if par n then n `div` 2 : extranio ( ) else 
+extranio 1 = [1]
+extranio n = if par n then n : extranio (n `div` 2 ) else n : extranio (n * 3 + 1 )
