@@ -1,7 +1,11 @@
-data Arbol a = Vacio | AB a (Arbol a) (Arbol a) deriving (Eq, Ord, Show)
+import Auxiliar
+data Orden = InOrden | PreOrden | PostOrden
+
+
+
 
 {- funcion: nVacios
-    Descripicon: Devuelve el total de nodos vacios en un arbol
+    Descripcion: Devuelve el total de nodos vacios en un arbol
     Uso: nVacios ((AB 4 (vacio) (AB 3 Vacio Vacio))) // usar otro ejemplo
 
 -}
@@ -11,7 +15,7 @@ nVacios Vacio = 1
 nVacios (AB r t1 t2) = nVacios t1 + nVacios t2
 
 {- funcion: refleja
-    Descripicon: Hace que todos los subarboles izquierdos se vuelvan subarboles derechos y viceversa
+    Descripcion: Hace que todos los subarboles izquierdos se vuelvan subarboles derechos y viceversa
     uso: 
 -}
 
@@ -25,5 +29,43 @@ refleja (AB r t1 t2) = (AB r) (refleja t2) (refleja t1)
     uso:
 -}
 
+-- maximo :: Arbol a -> Double
+-- maximo Vacio = 0
+-- maximo (AB r Vacio Vacio) = r
 
 
+{- funcion: recorrido
+    Descripcion: Devuelve una lista con los elementos de un árbol de acuerdo
+     con alguno de los tres recorridos:
+    uso:
+-}
+
+recorrido :: Arbol a -> Orden -> [a]
+recorrido Vacio _ = []
+recorrido (AB r t1 t2) InOrden = recorrido t1 InOrden ++ [r] ++ recorrido t2 InOrden
+recorrido (AB r t1 t2) PostOrden = recorrido t1 PostOrden ++ recorrido t2 PostOrden ++ [r]
+recorrido (AB r t1 t2)  PreOrden = [r] ++ recorrido t1 PreOrden ++ recorrido t2 PreOrden
+
+{- funcion: esBalanceado
+    Descripcion: Verifica si un árbol está balanceado; si lo está regresa True, de lo contrario False
+    Uso:
+-}
+
+esBalanceado :: Arbol a -> Bool
+esBalanceado Vacio = True
+esBalanceado (AB r t1 t2) = if altura t1 - altura t2 > 1 then False
+                            else if altura t2 - altura t1 > 1 then False 
+                            else if esBalanceado t1 then esBalanceado t2
+                            else False
+
+
+
+{- funcion: listaArbol
+    Descripcion:Recibe una lista de elementos cualesquiera y regresa un árbol
+binario de búsqueda, no necesariamente balanceado
+    uso:
+-}
+
+listaArbol :: Ord a => [ a ] -> Arbol a
+listaArbol [] = Vacio
+listaArbol x:xs = 
