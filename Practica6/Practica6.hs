@@ -68,4 +68,4 @@ binario de búsqueda, no necesariamente balanceado
 
 listaArbol :: Ord a => [ a ] -> Arbol a
 listaArbol [] = Vacio
-listaArbol x:xs = 
+listaArbol (x:xs) = auxlis xs (dentroA x Vacio) 
