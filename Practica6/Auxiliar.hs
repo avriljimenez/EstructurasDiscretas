@@ -2,7 +2,7 @@ module Auxiliar where
 data Arbol a = Vacio | AB a (Arbol a) (Arbol a) deriving (Eq, Ord, Show)
 
 {- funcion: maxi
-    Descripcion: Regresa en valor maximo de 2 numeros float
+    Descripcion: Regresa en valor maximo de 2 numeros 
     uso:
 -}
 

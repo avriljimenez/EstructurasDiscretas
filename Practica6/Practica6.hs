@@ -2,8 +2,6 @@ import Auxiliar
 data Orden = InOrden | PreOrden | PostOrden
 
 
-
-
 {- funcion: nVacios
     Descripcion: Devuelve el total de nodos vacios en un arbol
     Uso: nVacios ((AB 4 (vacio) (AB 3 Vacio Vacio))) // usar otro ejemplo
@@ -29,9 +27,12 @@ refleja (AB r t1 t2) = (AB r) (refleja t2) (refleja t1)
     uso:
 -}
 
--- maximo :: Arbol a -> Double
--- maximo Vacio = 0
--- maximo (AB r Vacio Vacio) = r
+maximo :: Ord a => Arbol a -> a
+maximo (AB r Vacio Vacio) = r
+maximo (AB r t1 Vacio) = maxi r (maximo t1)
+maximo (AB r Vacio t2) = maxi r (maximo t2)
+maximo (AB r t1 t2) = maxi r (maxi (maximo t1) (maximo t2))
+
 
 
 {- funcion: recorrido
