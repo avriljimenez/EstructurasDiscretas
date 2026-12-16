@@ -14,7 +14,8 @@ nVacios (AB r t1 t2) = nVacios t1 + nVacios t2
 
 {- funcion: refleja
     Descripcion: Hace que todos los subarboles izquierdos se vuelvan subarboles derechos y viceversa
-    uso: 
+    uso: refleja ( AB 4 Vacio ( AB 3 Vacio ( AB 5 Vacio Vacio ) ) )
+                 AB 4 ( AB 3 ( AB 5 Vacio Vacio ) Vacio ) Vacio
 -}
 
 refleja :: Arbol a -> Arbol a
@@ -38,7 +39,14 @@ maximo (AB r t1 t2) = maxi r (maxi (maximo t1) (maximo t2))
 {- funcion: recorrido
     Descripcion: Devuelve una lista con los elementos de un árbol de acuerdo
      con alguno de los tres recorridos:
-    uso:
+    uso: recorrido ( AB 4 Vacio ( AB 3 Vacio ( AB 5 Vacio Vacio ) ) ) InOrden
+                   [4 ,3 ,5]
+
+         recorrido ( AB 4 Vacio ( AB 3 Vacio ( AB 5 Vacio Vacio ) ) ) PostOrden
+                   [5 ,3 ,4] 
+
+         recorrido (AB 4 Vacio (AB 3 Vacio (AB 5 Vacio Vacio))) PreOrden    
+                    [4,3,5]  
 -}
 
 recorrido :: Arbol a -> Orden -> [a]
@@ -49,7 +57,8 @@ recorrido (AB r t1 t2)  PreOrden = [r] ++ recorrido t1 PreOrden ++ recorrido t2 
 
 {- funcion: esBalanceado
     Descripcion: Verifica si un árbol está balanceado; si lo está regresa True, de lo contrario False
-    Uso:
+    Uso: esBalanceado ( AB 1 ( AB 2 Vacio Vacio ) ( AB 3 Vacio Vacio ) )
+        True
 -}
 
 esBalanceado :: Arbol a -> Bool
@@ -64,9 +73,10 @@ esBalanceado (AB r t1 t2) = if altura t1 - altura t2 > 1 then False
 {- funcion: listaArbol
     Descripcion:Recibe una lista de elementos cualesquiera y regresa un árbol
 binario de búsqueda, no necesariamente balanceado
-    uso:
+    uso: listaArbol [5 ,3 ,7 ,1 ,9]
+         AB 5 ( AB 3 ( AB 1 Vacio Vacio ) Vacio ) ( AB 7 Vacio ( AB 9 Vacio Vacio ) )
 -}
 
 listaArbol :: Ord a => [ a ] -> Arbol a
 listaArbol [] = Vacio
-listaArbol (x:xs) = auxlis xs (dentroA x Vacio) 
+listaArbol (x:xs) = insertLis xs (dentroA x Vacio) 
