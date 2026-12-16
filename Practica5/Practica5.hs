@@ -41,7 +41,9 @@ replica x n = x : replica x (n - 1)
 
 recuperaElemento :: [Int] -> Int -> Int
 recuperaElemento [] 0 = -1
-recuperaElemento (x:xs) n =  if n < 0 then -1  else if n == 0 then x else recuperaElemento xs (n-1)
+recuperaElemento (x:xs) n =  if n < 0 then -1  
+                            else if n == 0 then x 
+                            else recuperaElemento xs (n-1)
 
 {- funcion: rota
     Descripcion: Toma una lista y traslada el primer elemento de una lista xs al final.
@@ -52,7 +54,8 @@ Se repite esta acción n veces usando la lista resultante en cada paso
 
 rota :: [Int]  -> Int -> [Int]
 rota [] 0 = []
-rota (x:xs) n = if n == 0 then x:xs else rota (pasa (x:xs)) (n-1)
+rota (x:xs) n = if n == 0 then x:xs 
+                else rota (pasa (x:xs)) (n-1)
 
 {- funcion: extranio
     Descripcion: Toma como entrada un entero positivo N. Si N es par, el algoritmo lo divide
@@ -66,4 +69,5 @@ del algoritmo para un valor dado de N
 extranio :: Int -> [Int]
 extranio 0 = []
 extranio 1 = [1]
-extranio n = if par n then n : extranio (n `div` 2 ) else n : extranio (n * 3 + 1 )
+extranio n = if par n then n : extranio (n `div` 2 ) 
+            else n : extranio (n * 3 + 1 )
