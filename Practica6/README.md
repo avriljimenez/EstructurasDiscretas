@@ -83,10 +83,20 @@ primero se ordena la lista y se reacomoda poniendo primero el elemento de en med
 4. ¿Cuáles son las ventajas que tienen las funciones foldl sobre foldr?
 
 A diferencia de foldr que lo que hace es procesar la lista desde el final deja como raíz el último elemento y deja operaciones pendientes por cada elemento foldl recorre la lista en su orden original usando un acumulador y recursión de cola (tail), dejando el primer elemento como raíz, igual que listaArbol.
-.
+
 
 5. ¿Cuáles son las ventajas que tienen las funciones foldr sobre foldl?
 
 foldr puede trabajar con listas infinitas se puede deteners cuando ya no necesita el resto y tambien conservar el orden original de los elementos al momento de construir una lista nueva, mientras que foldl siempre debe recorrer toda la lista antes de dar un resultado
+
+
+
+
+
+### referencias:
+
+Cruz Gonzalez, I. J. (2026). lab-discretas: arbolesHaskell_6 [Repositorio de GitHub]. GitHub. Recuperado el 15 de diciembre de 2026, de https://github.com/1rv1nn/lab-discretas/tree/main/arbolesHaskell_6
+
+Haskell Wiki. (s.f.). Foldr Foldl Foldl'. Recuperado el 15 de diciembre de 2026, de https://wiki.haskell.org/Foldr_Foldl_Foldl%27
 
 
