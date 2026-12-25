@@ -5,7 +5,7 @@ data Arbol a = Vacio | AB a (Arbol a) (Arbol a) deriving (Eq, Ord, Show)
     {- funcion: estaEn
         descripcion: tona
         uso: estaEn "Insurgentes" linea1
-            true
+            True
     -}
 
 estaEn :: String -> [String] -> Bool
@@ -47,7 +47,7 @@ guardaEstacion (x:xs) n = if x == n
 
 listaArbol :: [String] -> Arbol String
 listaArbol []  = Vacio
-listaArbol (x:xs) = AB x  Vacio (listaArbol xs)
+listaArbol xs = AB x  Vacio (listaArbol xs)
 
 {- funcion: estaenAB
     descripcion:
@@ -62,3 +62,35 @@ estaenAB n (AB x izq der) = if n == x
                             else if estaenAB n izq
                             then True
                             else estaenAB n der
+
+{- funcion: buscaEs
+    descripcion:
+    uso: busca "Tacubaya" [(2,linea2), (3,linea3), (7,linea7)]
+         2
+-}
+
+buscaEs :: String -> [(Int, [String])] -> Int
+buscaEs _ [] = 0
+buscaEs e ((n, ys):resto)= if estaEn e ys
+                        then n
+                        else buscaEs e resto
+
+{- funcion: inserta
+    descripcion:
+    uso: inserta "Chapultepec" ["Reforma", "Insurgentes", "Sevilla"]
+        ["Reforma","Insurgentes","Sevilla","Chapultepec"]
+
+-}
+
+inserta :: String -> [String] -> [String]
+inserta e [] = [e]
+inserta e (x:xs) = x : inserta e xs
+
+{- funcion: contar
+    descripcion: 
+    uso:
+-}
+
+contar :: [a] -> Int
+contar [] = 0
+contar (x:xs) = 1 + contar xs
