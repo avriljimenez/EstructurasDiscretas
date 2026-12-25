@@ -74,12 +74,12 @@ trayecto n a b = guardaEstacion (despuesEstacion n a) b
 
 {- funcion: arbolTrayecto
     descripcion: Dada una estacion de origen y una de destino, devuelve un arbol del trayecto entre el origen y el destino
-    uso:
+    uso: arbolTrayecto "Reforma" "Durango" linea1
+            AB "Insurgentes" (AB "Hamburgo" (AB "Reforma" Vacio Vacio) Vacio) (AB "Durango" Vacio Vacio)
 -}
 
 arbolTrayecto :: String -> String -> [String] -> Arbol String
-arbolTrayecto _ _ [] = Vacio
-arbolTrayecto origen destino n = listaArbol (trayecto n origen destino)
+arbolTrayecto origen destino linea = construirAB (guardaEstacion (despuesEstacion linea origen) destino)
 
 {- funcion: estacionesTerminales
     descripcion: Dado un arbol de trayecto, devuelve una lista con las estaciones ubicadas en los nodos hoja
