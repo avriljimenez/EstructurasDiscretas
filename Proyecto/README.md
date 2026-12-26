@@ -42,17 +42,12 @@ git clone [https://github.com/avriljimenez/EstructurasDiscretas.git]
 * :l Proyecto
 5. prueba las diferentes funciones ejemplo:
 * estacionesLinea linea1
-> 46
+
+= 46
 
 ## Tiempo requerido
 aproximadamente 4 dias 
 
-# Comentarios extra
-al momento de probar algunas funciones en `ghci` como:
-`trayecto linea7 "Necaxa" "Hidalgo"` 
-la respuesta muestra lo siguiente:
-```haskell
-["Necaxa","Exc\233lsior","Robles Dom\237nguez","Clave","Misterios","Mercado Beethoven","Peralvillo","Tres Culturas","Glorieta Violeta","Hidalgo"]
-es
-
+## Comentarios extra
+En la funcion agregaEstacion , la linea que yo elegi fue la linea 1 ya que no viajo siempre en esa linea pero si es la que mas he ocupado, la estacion que agrege fue la de "Rectoram" si bien creo que no deberia ir hasta el final pero como el ejercicio lo pedia asi lo puse, creo que yo la pondria entre dr galvez y Ciudad Universitaria ya que es de los tramos mas largos que tiene esa linea, tambien por que por ahi pasas enfrente de rectoria por eso en nombre de "Rectoram"
 
