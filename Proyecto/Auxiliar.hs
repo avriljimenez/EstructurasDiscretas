@@ -17,7 +17,7 @@ estaEn e (y:ys) = if e == y
 {- funcion: despuesEstacion
     descripcion: recorre una linea y devuelve la lista de estaciones que estan despues de esa estacion
     uso: despuesEstacion linea7 "Ghandi"
-        ["Ghandi","Antropolog\237a","Auditorio","Campo Marte"]
+        ["Ghandi","Antropologia","Auditorio","Campo Marte"]
 -}
 
 despuesEstacion :: [String] -> String -> [String]
@@ -29,7 +29,7 @@ despuesEstacion (x:xs) n = if x == n
 {-funcion: guardaEstacion
     descripcion: recorre una linea y devuelve una lista de las estaciones que estan antes y la estacion indicada
     uso: guardaEstacion linea2 "CCH Oriente"
-        ["Tepalcates","Nicol\225s Bravo","Canal de San Juan","General Antonio de Le\243n","Constituci\243n de Apatzing\225n","CCH Oriente"]
+        ["Tepalcates","Nicolas Bravo","Canal de San Juan","General Antonio de Leon","Constitucion de Apatzingan","CCH Oriente"]
 
 -}
 
@@ -98,8 +98,8 @@ contar (x:xs) = 1 + contar xs
 
 {- funcion: tomarE
     descripcion: toma los primeros n elementos de una lista y devueve una lista con ellos
-    uso: tomarE 2 ["Ghandi", "Antropología", "Auditorio", "Campo Marte"]
-        ["Ghandi","Antropolog\237a"]
+    uso: tomarE 2 ["Ghandi", "Antropologia", "Auditorio", "Campo Marte"]
+        ["Ghandi","Antropologia"]
 -}
 
 tomarE :: Int -> [String] -> [String]
@@ -109,7 +109,7 @@ tomarE n (x:xs) = x : tomarE (n - 1) xs
 
 {- funcion:quitarE
     descripcion: elimina los primeros n elementos y devuelve el resto
-    uso: quitarE 2 ["Tepalcates", "Nicolás Bravo", "Canal de San Juan", "CCH Oriente"]
+    uso: quitarE 2 ["Tepalcates", "Nicolas Bravo", "Canal de San Juan", "CCH Oriente"]
         ["Canal de San Juan","CCH Oriente"]
 
 -}

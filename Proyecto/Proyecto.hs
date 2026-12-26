@@ -52,11 +52,11 @@ existeEstacion e l1 ln = if estaEn e l1
 {- funcion: agregaEstacion
     descripcion: agrega una estacion al final de la linea 1
     uso: agregaEstacion "Rectoram"
-        ["Indios Verdes","Deportivo 18 de Marzo","Euzkaro","Potrero","La Raza","Circuito","San Sim\243n","Manuel Gonz\225lez","Buenavista","El Chopo","Revoluci\243n",
-        "Plaza de la Rep\250blica","Reforma","Hamburgo","Insurgentes","Durango","\193lvaro Obreg\243n","Sonora","Campeche","Chilpancingo","Nuevo Le\243n","La Piedad",
-        "Poliforum","N\225poles","Colonia del Valle","Ciudad de los Deportes","Parque Hundido","F\233lix Cuevas","R\237o Churubusco","Teatro de los Insurgentes",
-        "Jos\233 Mar\237a Velasco","Francia","Olivo","Altavista","La Bombilla","Doctor G\225lvez","Ciudad Universitaria","Centro Cultural Universitario","Perisur",
-        "Villa Ol\237mpica","Corregidora","Ayuntamiento","Fuentes Brotantes","Santa \218rsula","La Joya","El Caminero","Rectoram"]
+        ["Indios Verdes","Deportivo 18 de Marzo","Euzkaro","Potrero","La Raza","Circuito","San Simon","Manuel Gonzalez","Buenavista","El Chopo","Revolucion",
+        "Plaza de la Republica","Reforma","Hamburgo","Insurgentes","Durango","Alvaro Obregon","Sonora","Campeche","Chilpancingo","Nuevo Leon","La Piedad",
+        "Poliforum","Napoles","Colonia del Valle","Ciudad de los Deportes","Parque Hundido","Felix Cuevas","Rio Churubusco","Teatro de los Insurgentes",
+        "Jose Maria Velasco","Francia","Olivo","Altavista","La Bombilla","Doctor Galvez","Ciudad Universitaria","Centro Cultural Universitario","Perisur",
+        "Villa Olimpica","Corregidora","Ayuntamiento","Fuentes Brotantes","Santa Ursula","La Joya","El Caminero","Rectoram"]
 -}
 
 agregaEstacion :: String -> [String]
@@ -65,7 +65,7 @@ agregaEstacion e = inserta e linea1
 {- funcion: trayecto
     descripcion: Desvuelve una lista de estaciones que existen entre una estacion A y estacion B de una misma linea
     uso: trayecto linea7 "Necaxa" "Hidalgo"
-        ["Necaxa","Exc\233lsior","Robles Dom\237nguez","Clave","Misterios","Mercado Beethoven","Peralvillo","Tres Culturas","Glorieta Violeta","Hidalgo"]
+        ["Necaxa","Excelsior","Robles Dominguez","Clave","Misterios","Mercado Beethoven","Peralvillo","Tres Culturas","Glorieta Violeta","Hidalgo"]
 -}
 
 trayecto :: [String] -> String -> String -> [String]
@@ -119,3 +119,4 @@ perteneceTrayecto n (AB x izquierda derecha) = if n == x
                                                 else if perteneceTrayecto n izquierda
                                                     then True
                                                     else perteneceTrayecto n derecha
+ 
